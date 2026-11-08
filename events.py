@@ -49,9 +49,10 @@ async def get_marketplace_events(slug: str):
     market_uuid = market_res.data[0]["id"]
 
     # Fetch published events and their linked tickets
+    # REMOVED: .eq("status", "published") so it fetches tickets marked as "available", "reserved", etc.
     events_res = supabase.table("events").select(
         "*, tickets(*)"
-    ).eq("marketplace_id", market_uuid).eq("status", "published").execute()
+    ).eq("marketplace_id", market_uuid).execute()
     
     return events_res.data
 
