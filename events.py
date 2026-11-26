@@ -18,7 +18,9 @@ async def create_event(payload: EventCreate):
         "event_date": payload.event_date.isoformat(),
         "event_time": payload.event_time.isoformat(),
         "poster_url": payload.poster_url,
-        "status": payload.status
+        "status": payload.status,
+        "ticketing_start": payload.ticketing_start or "",
+        "distribution_start": payload.distribution_start or ""
     }
     event_res = supabase.table("events").insert(event_data).execute()
     new_event_id = event_res.data[0]["id"]
@@ -74,7 +76,9 @@ async def update_event(event_id: str, payload: EventCreate):
         "venue": payload.venue,
         "event_date": payload.event_date.isoformat(),
         "event_time": payload.event_time.isoformat(),
-        "status": payload.status
+        "status": payload.status,
+        "ticketing_start": payload.ticketing_start or "",
+        "distribution_start": payload.distribution_start or ""
     }
     # Only overwrite poster if a new image was provided
     if payload.poster_url:
